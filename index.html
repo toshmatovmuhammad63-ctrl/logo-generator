@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo post generatori</title>
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Logo kodini yozing: toshbaqa shaklni chizadi, rasm, video, test va A4 varaq tayyorlaydi.">
+<meta name="author" content="Toshmatov Muhammad, Toshkent viloyati Ohangaron shahar 5-maktab informatika o‘qituvchisi, AI mutaxassisi">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Logo darsi">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f0,#0f1720);--panel:light-dark(#ffffff,#16212c);--ink:light-dark(#1e293b,#e2e8f0);--muted:light-dark(#64748b,#94a3b8);--line:light-dark(#e2e8f0,#273445);--acc:#0d9488;--acc2:#ea580c;--code:#1e293b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Roboto,"DejaVu Sans",Arial,sans-serif;overflow-x:clip}
+header{background:#0f172a;color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.1}
+header p{margin:6px 0 0;color:#99f6e4;font-size:15px}
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:18px;margin:0 0 10px}
+textarea{width:100%;min-height:230px;font:16px/1.45 Consolas,"DejaVu Sans Mono",Menlo,monospace;background:#1e293b;color:#e2e8f0;border:0;border-radius:10px;padding:12px;resize:vertical}
+textarea:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button.alt{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+.chips button{min-height:38px;font-size:14px;padding:6px 10px}
+label{font-size:14px;color:var(--muted)}
+input[type=text]{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px;width:12em}
+.err{background:#fee2e2;color:#991b1b;border-radius:10px;padding:10px 12px;margin-top:10px;display:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.prev{display:flex;justify-content:center;background:light-dark(#eef2f7,#0b121a);border-radius:12px;padding:10px}
+.prev canvas,.prev video{max-width:100%;height:auto;border-radius:8px;box-shadow:0 2px 10px #0002}
+.prev.tall canvas,.prev.tall video{max-height:70vh;width:auto}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.pages canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 2px 10px #0002;background:#fff}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.answer{font-weight:700;color:#16a34a}
+pre.cap{white-space:pre-wrap;background:light-dark(#f1f5f9,#0b121a);border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+.help{font-size:14px;line-height:1.5}
+.help code{background:light-dark(#f1f5f9,#0b121a);padding:1px 5px;border-radius:5px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:6px 16px 24px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+progress{width:100%;height:10px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#f6f5f0;--panel:#ffffff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--acc:#0d9488;--acc2:#ea580c;--code:#1e293b}@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--panel:#16212c;--ink:#e2e8f0;--muted:#94a3b8;--line:#273445;--acc:#0d9488;--acc2:#ea580c;--code:#1e293b}}:root[data-theme=light]{--bg:#f6f5f0;--panel:#ffffff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--acc:#0d9488;--acc2:#ea580c;--code:#1e293b}:root[data-theme=dark]{--bg:#0f1720;--panel:#16212c;--ink:#e2e8f0;--muted:#94a3b8;--line:#273445;--acc:#0d9488;--acc2:#ea580c;--code:#1e293b}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Logo post generatori</h1>
+  <p>Kod yozing: rasm, video, test va qog‘oz varag‘i bir zumda tayyor</p>
+</header>
+<main>
+  <section>
+    <h2>1. Logo kodi</h2>
+    <div class="row chips" id="samples"></div>
+    <textarea id="code" spellcheck="false" aria-label="Logo kodi">repeat 12 [
+  repeat 4 [fd 80 rt 90]
+  rt 30
+]</textarea>
+    <div class="row">
+      <button class="main" id="run">Tayyorlash</button>
+      <label for="name">Fayl nomi</label><input type="text" id="name" value="gul">
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <details class="help">
+      <summary>Qaysi buyruqlar ishlaydi?</summary>
+      <p><code>fd 100</code> oldinga, <code>bk 50</code> orqaga, <code>rt 90</code> o‘ngga, <code>lt 90</code> chapga,
+      <code>pu</code> qalamni ko‘tar, <code>pd</code> qalamni tushir, <code>cs</code> tozalash, <code>home</code> boshiga qaytish,
+      <code>repeat 4 [ ... ]</code> takrorlash (ichma-ich ham bo‘ladi), <code>to nom :a ... end</code> protsedura,
+      <code>setpencolor red</code> (yoki qizil, kok, yashil, sariq, 0–15, [255 0 0]), <code>setpensize 3</code>,
+      <code>setxy 50 -20</code>, <code>setheading 90</code>, <code>if :s &gt; 100 [stop]</code>, <code>make "x 10</code>,
+      <code>repcount</code>, <code>random 10</code>. Uzun nomlar (forward, right...) va o‘zbekcha nomlar (oldinga, orqaga, ongga, chapga, takrorla) ham ishlaydi.
+      Nuqtali verguldan keyingi matn izoh: <code>; bu izoh</code>.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>2. Natijalar</h2>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-v="img" aria-selected="true">Rasm</button>
+      <button role="tab" data-v="vid" aria-selected="false">Video</button>
+      <button role="tab" data-v="test" aria-selected="false">Test</button>
+      <button role="tab" data-v="sheet" aria-selected="false">Varaq (PDF)</button>
+      <button role="tab" data-v="text" aria-selected="false">Post matni</button>
+    </div>
+
+    <div class="view on" id="v-img">
+      <div class="prev"><canvas id="cImg" width="1080" height="1350"></canvas></div>
+      <div class="row"><button class="main" id="dlImg">Rasmni yuklab olish (PNG)</button></div>
+    </div>
+
+    <div class="view" id="v-vid">
+      <div class="prev tall"><canvas id="cVid" width="1080" height="1920"></canvas></div>
+      <div class="row">
+        <button id="play">Ko‘rish</button>
+        <button class="main" id="rec">Videoni yozib olish</button>
+      </div>
+      <progress id="recProg" max="1" value="0" hidden></progress>
+      <div id="vidOut" hidden>
+        <p class="note">Video tayyor. Pastdagi tugma bilan saqlang yoki videoni bosib turib saqlang.</p>
+        <div class="prev tall"><video id="vidEl" controls playsinline></video></div>
+        <div class="row"><button class="alt" id="dlVid">Videoni yuklab olish</button></div>
+      </div>
+      <p class="note">Video brauzerning o‘zida, real vaqtda yoziladi (taxminan 10–20 soniya). Shu vaqtda sahifani yopmang.</p>
+    </div>
+
+    <div class="view" id="v-test">
+      <div class="prev"><canvas id="cTest" width="1080" height="1350"></canvas></div>
+      <p>To‘g‘ri javob: <span class="answer" id="ans">-</span></p>
+      <div class="row">
+        <button class="main" id="dlTest">Testni yuklab olish</button>
+        <button id="dlTestA">Javobli nusxasini yuklab olish</button>
+        <button id="showA">Javobni ko‘rsatish</button>
+      </div>
+    </div>
+
+    <div class="view" id="v-sheet">
+      <div class="pages"><canvas id="cP1" width="1654" height="2339"></canvas><canvas id="cP2" width="1654" height="2339"></canvas></div>
+      <div class="row"><button class="main" id="dlPdf">Varaqni yuklab olish (PDF)</button></div>
+      <p class="note">1-bet o‘quvchilar uchun, 2-bet o‘qituvchi uchun javob. PDF ni A4 qog‘ozga chop eting.</p>
+    </div>
+
+    <div class="view" id="v-text">
+      <pre class="cap" id="caption"></pre>
+      <div class="row"><button id="copy">Nusxa olish</button></div>
+    </div>
+  </section>
+</main>
+<footer id="credit">Muallif: Toshmatov Muhammad, Toshkent viloyati Ohangaron shahar 5-maktab informatika o‘qituvchisi, AI mutaxassisi</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CREDIT = "Toshmatov Muhammad, Informatika o‘qituvchisi, AI mutaxassisi, Ohangaron shahri 5-maktab";
+const SANS = '"DejaVu Sans","Segoe UI",Roboto,Arial,sans-serif';
+const MONO = 'Consolas,"DejaVu Sans Mono",Menlo,"Courier New",monospace';
+const F = (size, bold, mono) => `${bold ? "700 " : ""}${Math.round(size)}px ${mono ? MONO : SANS}`;
+const C = {bg:"#faf8f2",paper:"#ffffff",grid:"#e2e8f0",ink:"#1e293b",muted:"#64748b",acc:"#0d9488",acc2:"#ea580c",dark:"#0f172a",codeBg:"#1e293b",codeFg:"#e2e8f0",codeHl:"#facc15",green:"#16a34a"};
+const MAX_STEPS = 300000, MAX_DEPTH = 400;
+
+// ================================================================ tarjimon
+class LogoError extends Error {
+  constructor(msg, line) { super(line != null ? `${line + 1}-qator: ${msg}` : msg); this.line = line; }
+}
+class Stop {}
+
+const TOKEN_RE = /(?<ws>[ \t\r]+)|(?<nl>\n)|(?<comment>;[^\n]*)|(?<num>\d+\.?\d*|\.\d+)|(?<var>:[^\s\[\]()+\-*\/<>=;]+)|(?<quote>"[^\s\[\]()]*)|(?<lbr>\[)|(?<rbr>\])|(?<lp>\()|(?<rp>\))|(?<op><=|>=|<>|[+\-*\/<>=])|(?<word>[^\s\[\]()+\-*\/<>=;:"]+)/y;
+
+function tokenize(src) {
+  const toks = []; let line = 0, pos = 0, prevSpace = true;
+  while (pos < src.length) {
+    TOKEN_RE.lastIndex = pos;
+    const m = TOKEN_RE.exec(src);
+    if (!m) throw new LogoError(`tushunarsiz belgi: "${src[pos]}"`, line);
+    const g = m.groups, text = m[0], end = TOKEN_RE.lastIndex;
+    if (g.ws !== undefined || g.comment !== undefined) prevSpace = true;
+    else if (g.nl !== undefined) { line++; prevSpace = true; }
+    else {
+      if (g.num !== undefined) toks.push({k:"NUM", v:parseFloat(text), line});
+      else if (g.var !== undefined) toks.push({k:"VAR", v:text.slice(1).toLowerCase(), line});
+      else if (g.quote !== undefined) toks.push({k:"QUOTE", v:text.slice(1), line});
+      else if (g.op !== undefined) {
+        const nxt = src[end] || "";
+        if (text === "-" && prevSpace && (/[0-9]/.test(nxt) || ":.(".includes(nxt) && nxt)) toks.push({k:"UMINUS", v:"-", line});
+        else toks.push({k:"OP", v:text, line});
+      }
+      else if (g.lbr !== undefined) toks.push({k:"LBR", v:"[", line});
+      else if (g.rbr !== undefined) toks.push({k:"RBR", v:"]", line});
+      else if (g.lp !== undefined) toks.push({k:"LP", v:"(", line});
+      else if (g.rp !== undefined) toks.push({k:"RP", v:")", line});
+      else toks.push({k:"WORD", v:text.toLowerCase(), line});
+      prevSpace = false;
+    }
+    pos = end;
+  }
+  return toks;
+}
+
+const ALIASES = {forward:"fd",back:"bk",backward:"bk",right:"rt",left:"lt",penup:"pu",pendown:"pd",clearscreen:"cs",clean:"cs",
+  hideturtle:"ht",showturtle:"st",setheading:"seth",setpencolor:"setpc",setcolor:"setpc",setwidth:"setpensize",setpw:"setpensize",pensize:"setpensize",
+  oldinga:"fd",orqaga:"bk",ongga:"rt","o‘ngga":"rt","o'ngga":"rt",chapga:"lt",takrorla:"repeat",qalamtur:"pu",qalamtush:"pd",uyga:"home",tozala:"cs"};
+const PRIMS = {fd:1,bk:1,rt:1,lt:1,pu:0,pd:0,cs:0,home:0,ht:0,st:0,seth:1,setxy:2,setx:1,sety:1,setpensize:1,setpc:1,wait:1,make:2,stop:0};
+const REPORTERS = {repcount:0,random:1,sqrt:1,sin:1,cos:1,abs:1,int:1,round:1,heading:0,xcor:0,ycor:0};
+const canon = w => ALIASES[w] || w;
+
+function parse(src) {
+  const t = tokenize(src);
+  if (!t.length) throw new LogoError("kod bo‘sh");
+  let i = 0;
+  const procs = {}, arity = {};
+  for (let k = 0; k < t.length; k++) {
+    if (t[k].k === "WORD" && t[k].v === "to") {
+      if (!t[k + 1] || t[k + 1].k !== "WORD") throw new LogoError("'to' dan keyin protsedura nomi bo‘lishi kerak", t[k].line);
+      let n = 0, j = k + 2;
+      while (j < t.length && t[j].k === "VAR" && t[j].line === t[k + 1].line) { n++; j++; }
+      arity[t[k + 1].v] = n;
+    }
+  }
+  const peek = () => t[i];
+  const take = () => { if (i >= t.length) throw new LogoError("kod kutilmaganda tugadi (argument yoki ] yetishmayapti)", t[t.length - 1].line); return t[i++]; };
+
+  function parseTo() {
+    const start = take(); const name = take().v; const params = [];
+    while (peek() && peek().k === "VAR" && peek().line === start.line) params.push(take().v);
+    const body = [];
+    for (;;) {
+      const tok = peek();
+      if (!tok) throw new LogoError(`'${name}' protsedurasi 'end' bilan tugamagan`, start.line);
+      if (tok.k === "WORD" && tok.v === "end") { take(); break; }
+      if (tok.k === "WORD" && tok.v === "to") throw new LogoError("protsedura ichida yangi 'to' bo‘lishi mumkin emas", tok.line);
+      body.push(parseStmt());
+    }
+    procs[name] = {name, params, body, line:start.line};
+  }
+  function parseBlock() {
+    const tok = take();
+    if (tok.k !== "LBR") throw new LogoError("bu yerda [ ... ] qavs kutilgan edi", tok.line);
+    const body = [];
+    for (;;) {
+      const p = peek();
+      if (!p) throw new LogoError("ochilgan [ qavs yopilmagan", t[t.length - 1].line);
+      if (p.k === "RBR") { take(); return body; }
+      body.push(parseStmt());
+    }
+  }
+  function parseStmt() {
+    const tok = take();
+    if (tok.k !== "WORD") throw new LogoError(`buyruq kutilgan edi, lekin '${tok.v}' keldi`, tok.line);
+    const name = canon(tok.v), line = tok.line;
+    if (name === "repeat") { const count = parseExpr(); return {t:"repeat", count, body:parseBlock(), line}; }
+    if (name === "if") { const cond = parseExpr(); return {t:"if", cond, yes:parseBlock(), no:null, line}; }
+    if (name === "ifelse") { const cond = parseExpr(); const yes = parseBlock(); return {t:"if", cond, yes, no:parseBlock(), line}; }
+    if (name === "setpc") return {t:"cmd", name, args:[parseColor()], line};
+    if (name === "make") {
+      const q = take();
+      if (q.k !== "QUOTE") throw new LogoError('make dan keyin "nom kelishi kerak', q.line);
+      return {t:"cmd", name, args:[{t:"word", w:q.v.toLowerCase()}, parseExpr()], line};
+    }
+    if (name in PRIMS) { const args = []; for (let k = 0; k < PRIMS[name]; k++) args.push(parseExpr()); return {t:"cmd", name, args, line}; }
+    if (name in arity) { const args = []; for (let k = 0; k < arity[name]; k++) args.push(parseExpr()); return {t:"call", name, args, line}; }
+    if (name === "end") throw new LogoError("ortiqcha 'end'", line);
+    throw new LogoError(`noma'lum buyruq: ${tok.v}`, line);
+  }
+  function parseColor() {
+    const tok = peek();
+    if (!tok) return parseExpr();
+    if (tok.k === "LBR") { take(); const items = []; while (peek() && peek().k !== "RBR") items.push(parseExpr()); take(); return {t:"list", items}; }
+    if (tok.k === "QUOTE") { take(); return {t:"word", w:tok.v.toLowerCase()}; }
+    if (tok.k === "WORD" && !(tok.v in REPORTERS)) { take(); return {t:"word", w:tok.v.toLowerCase()}; }
+    return parseExpr();
+  }
+  function parseExpr() {
+    let a = parseAdd(); const tok = peek();
+    if (tok && tok.k === "OP" && ["<", ">", "=", "<=", ">=", "<>"].includes(tok.v)) { take(); a = {t:"bin", op:tok.v, a, b:parseAdd(), line:tok.line}; }
+    return a;
+  }
+  function parseAdd() {
+    let a = parseMul();
+    for (;;) { const tok = peek(); if (tok && tok.k === "OP" && (tok.v === "+" || tok.v === "-")) { take(); a = {t:"bin", op:tok.v, a, b:parseMul(), line:tok.line}; } else return a; }
+  }
+  function parseMul() {
+    let a = parseFactor();
+    for (;;) { const tok = peek(); if (tok && tok.k === "OP" && (tok.v === "*" || tok.v === "/")) { take(); a = {t:"bin", op:tok.v, a, b:parseFactor(), line:tok.line}; } else return a; }
+  }
+  function parseFactor() {
+    const tok = take();
+    if (tok.k === "NUM") return {t:"num", v:tok.v};
+    if (tok.k === "VAR") return {t:"var", name:tok.v, line:tok.line};
+    if (tok.k === "UMINUS" || (tok.k === "OP" && tok.v === "-")) return {t:"neg", e:parseFactor()};
+    if (tok.k === "LP") { const e = parseExpr(); const r = take(); if (r.k !== "RP") throw new LogoError("yopuvchi ) qavs yetishmayapti", r.line); return e; }
+    if (tok.k === "WORD" && tok.v in REPORTERS) { const args = []; for (let k = 0; k < REPORTERS[tok.v]; k++) args.push(parseExpr()); return {t:"rep", name:tok.v, args, line:tok.line}; }
+    if (tok.k === "WORD") throw new LogoError(`bu yerda son kutilgan edi, lekin '${tok.v}' buyrug‘i keldi (oldingi buyruqqa son yozilmagan bo‘lishi mumkin)`, tok.line);
+    throw new LogoError(`bu yerda son kutilgan edi, lekin '${tok.v}' keldi`, tok.line);
+  }
+  const body = [];
+  while (peek()) { const tok = peek(); if (tok.k === "WORD" && tok.v === "to") parseTo(); else body.push(parseStmt()); }
+  return {body, procs};
+}
+
+const PALETTE = [[0,0,0],[0,70,220],[0,160,60],[0,170,200],[220,30,40],[200,0,160],[240,190,0],[255,255,255],[140,80,30],[210,180,140],[34,120,34],[60,200,200],[250,128,114],[120,40,170],[255,140,0],[128,128,128]];
+const COLOR_NAMES = {black:0,blue:1,green:2,cyan:3,red:4,magenta:5,yellow:6,white:7,brown:8,tan:9,forest:10,aqua:11,salmon:12,purple:13,orange:14,gray:15,grey:15,pink:12,
+  qora:0,kok:1,yashil:2,havorang:3,qizil:4,pushti:5,sariq:6,oq:7,jigarrang:8,binafsha:13,toqsariq:14,kulrang:15,zangori:11};
+const DEFAULT_COLOR = [25,60,160];
+function colorFromName(w, line) {
+  const key = w.toLowerCase().replace(/[‘’'ʻ`]/g, "");
+  if (key in COLOR_NAMES) return PALETTE[COLOR_NAMES[key]];
+  throw new LogoError(`noma'lum rang: ${w}`, line);
+}
+
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hashStr(s) { let h = 0x811c9dc5; for (let k = 0; k < s.length; k++) { h ^= s.charCodeAt(k); h = Math.imul(h, 0x01000193); } return h >>> 0; }
+
+function runAst(body, procs, maxSteps = MAX_STEPS) {
+  let x = 0, y = 0, h = 0, pen = true, color = DEFAULT_COLOR, width = 1, steps = 0;
+  const events = [], globals = {}, repc = [], rnd = mulberry32(1);
+  const rad = d => d * Math.PI / 180;
+  function ev(e, env) {
+    switch (e.t) {
+      case "num": return e.v;
+      case "var":
+        if (e.name in env) return env[e.name];
+        if (e.name in globals) return globals[e.name];
+        throw new LogoError(`:${e.name} o‘zgaruvchisi topilmadi`, e.line);
+      case "neg": return -ev(e.e, env);
+      case "bin": {
+        const a = ev(e.a, env), b = ev(e.b, env);
+        switch (e.op) {
+          case "+": return a + b; case "-": return a - b; case "*": return a * b;
+          case "/": if (b === 0) throw new LogoError("nolga bo‘lish", e.line); return a / b;
+          case "<": return a < b; case ">": return a > b; case "=": return Math.abs(a - b) < 1e-9;
+          case "<=": return a <= b; case ">=": return a >= b; case "<>": return Math.abs(a - b) >= 1e-9;
+        }
+        break;
+      }
+      case "rep": {
+        const a = e.args.map(z => ev(z, env));
+        switch (e.name) {
+          case "repcount": return repc.length ? repc[repc.length - 1] : -1;
+          case "random": return Math.floor(rnd() * Math.max(1, Math.floor(a[0])));
+          case "sqrt": return Math.sqrt(Math.max(0, a[0]));
+          case "sin": return Math.sin(rad(a[0])); case "cos": return Math.cos(rad(a[0]));
+          case "abs": return Math.abs(a[0]); case "int": return Math.trunc(a[0]); case "round": return Math.round(a[0]);
+          case "heading": return ((h % 360) + 360) % 360; case "xcor": return x; case "ycor": return y;
+        }
+        break;
+      }
+      case "word": return e.w;
+    }
+    throw new LogoError("ifodani hisoblab bo‘lmadi");
+  }
+  function num(e, env, line) {
+    const v = ev(e, env);
+    if (typeof v !== "number" || !isFinite(v)) throw new LogoError("bu yerda son kerak", line);
+    return v;
+  }
+  function goto(nx, ny, line) {
+    if (Math.abs(nx) > 1e6 || Math.abs(ny) > 1e6) throw new LogoError("toshbaqa juda uzoqqa ketib qoldi", line);
+    if (pen) events.push(["line", x, y, nx, ny, color, width, line]); else events.push(["move", x, y, nx, ny, line]);
+    x = nx; y = ny;
+  }
+  function turnTo(nh, line) { events.push(["turn", h, nh, line]); h = nh; }
+  function block(b, env, depth) { for (const st of b) stmt(st, env, depth); }
+  function stmt(st, env, depth) {
+    if (++steps > maxSteps) throw new LogoError("kod juda uzoq ishlayapti (cheksiz takrorlanish bo‘lishi mumkin)", st.line);
+    if (st.t === "repeat") {
+      const n = num(st.count, env, st.line);
+      if (n < 0) throw new LogoError("repeat soni manfiy bo‘lishi mumkin emas", st.line);
+      const N = Math.round(n);
+      for (let k = 0; k < N; k++) { repc.push(k + 1); try { block(st.body, env, depth); } finally { repc.pop(); } }
+      return;
+    }
+    if (st.t === "if") { if (ev(st.cond, env)) block(st.yes, env, depth); else if (st.no) block(st.no, env, depth); return; }
+    if (st.t === "call") {
+      const p = procs[st.name];
+      if (depth > MAX_DEPTH) throw new LogoError("protsedura o‘zini juda ko‘p chaqirdi", st.line);
+      const local = {}; p.params.forEach((nm, k) => local[nm] = ev(st.args[k], env));
+      try { block(p.body, local, depth + 1); } catch (e) { if (!(e instanceof Stop)) throw e; }
+      return;
+    }
+    const n = st.name, line = st.line;
+    if (n === "fd" || n === "bk") { let d = num(st.args[0], env, line); if (n === "bk") d = -d; goto(x + d * Math.sin(rad(h)), y + d * Math.cos(rad(h)), line); }
+    else if (n === "rt" || n === "lt") { const a = num(st.args[0], env, line); turnTo(h + (n === "rt" ? a : -a), line); }
+    else if (n === "seth") { const a = num(st.args[0], env, line); const cur = ((h % 360) + 360) % 360; const diff = ((a - cur + 180) % 360 + 360) % 360 - 180; turnTo(h + diff, line); }
+    else if (n === "pu") pen = false;
+    else if (n === "pd") pen = true;
+    else if (n === "home") { goto(0, 0, line); const cur = ((h % 360) + 360) % 360; const diff = ((-cur + 180) % 360 + 360) % 360 - 180; turnTo(h + diff, line); }
+    else if (n === "cs") { x = y = h = 0; events.push(["clear", line]); }
+    else if (n === "setxy") goto(num(st.args[0], env, line), num(st.args[1], env, line), line);
+    else if (n === "setx") goto(num(st.args[0], env, line), y, line);
+    else if (n === "sety") goto(x, num(st.args[0], env, line), line);
+    else if (n === "setpensize") width = Math.max(0.3, Math.min(12, num(st.args[0], env, line) / 2 + 0.5));
+    else if (n === "setpc") {
+      const a = st.args[0];
+      if (a.t === "list") {
+        const v = a.items.map(z => Math.max(0, Math.min(255, Math.trunc(num(z, env, line)))));
+        if (v.length !== 3) throw new LogoError("rang [qizil yashil ko‘k] ko‘rinishida 3 ta son bo‘lishi kerak", line);
+        color = v;
+      } else if (a.t === "word") color = colorFromName(a.w, line);
+      else { const v = ev(a, env); color = typeof v === "string" ? colorFromName(v, line) : PALETTE[((Math.trunc(v) % 16) + 16) % 16]; }
+    }
+    else if (n === "ht") events.push(["show", false, line]);
+    else if (n === "st") events.push(["show", true, line]);
+    else if (n === "make") globals[st.args[0].w] = ev(st.args[1], env);
+    else if (n === "stop") throw new Stop();
+  }
+  try { block(body, {}, 0); }
+  catch (e) {
+    if (e instanceof Stop) {}
+    else if (e instanceof RangeError) throw new LogoError("protsedura o‘zini juda ko‘p chaqirdi");
+    else throw e;
+  }
+  return events;
+}
+
+function visibleEvents(events) { let last = 0; events.forEach((e, k) => { if (e[0] === "clear") last = k + 1; }); return events.slice(last); }
+function finalState(events) {
+  let x = 0, y = 0, h = 0, show = true;
+  for (const e of events) {
+    if (e[0] === "line" || e[0] === "move") { x = e[3]; y = e[4]; }
+    else if (e[0] === "turn") h = e[2];
+    else if (e[0] === "clear") { x = y = h = 0; }
+    else if (e[0] === "show") show = e[1];
+  }
+  return {x, y, h, show};
+}
+function hasOddAngles(events) { return events.some(e => { if (e[0] !== "turn") return false; const d = Math.abs(e[2] - e[1]) % 90; return d > 1e-6 && d < 90 - 1e-6; }); }
+
+// ================================================================ chizish
+function bbox(events, includeStart = true, includeMoves = false) {
+  const xs = [], ys = [];
+  if (includeStart) { xs.push(0); ys.push(0); }
+  for (const e of events) if (e[0] === "line" || (includeMoves && e[0] === "move")) { xs.push(e[1], e[3]); ys.push(e[2], e[4]); }
+  if (!xs.length) return null;
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+function makeFit(bb, box, pad = 0.08) {
+  const [x0, y0, x1, y1] = bb, [bx, by, bw, bh] = box;
+  const w = Math.max(x1 - x0, 1e-6), h = Math.max(y1 - y0, 1e-6);
+  const s = Math.min(bw * (1 - 2 * pad) / w, bh * (1 - 2 * pad) / h);
+  const cx = bx + bw / 2 - (x0 + x1) / 2 * s, cy = by + bh / 2 + (y0 + y1) / 2 * s;
+  const f = (x, y) => [cx + x * s, cy - y * s]; f.s = s; return f;
+}
+const lineWidth = (boxSize, pw) => Math.max(2, boxSize * 0.011 * pw);
+const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+function seg(ctx, p0, p1, color, w) {
+  ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+}
+function drawEvents(ctx, events, fit, boxSize, o = {}) {
+  for (const e of events) if (e[0] === "line") seg(ctx, fit(e[1], e[2]), fit(e[3], e[4]), o.color || rgb(e[5]), lineWidth(boxSize, e[6]) * (o.wm || 1));
+  if (o.startDot !== false) { const [x, y] = fit(0, 0); dot(ctx, x, y, boxSize * 0.012, C.acc2); }
+}
+function dot(ctx, x, y, r, fill) { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function grid(ctx, box, step, color = C.grid, w = 1) {
+  const [bx, by, bw, bh] = box; ctx.strokeStyle = color; ctx.lineWidth = w; ctx.beginPath();
+  for (let x = bx; x <= bx + bw + 0.5; x += step) { ctx.moveTo(x, by); ctx.lineTo(x, by + bh); }
+  for (let y = by; y <= by + bh + 0.5; y += step) { ctx.moveTo(bx, y); ctx.lineTo(bx + bw, y); }
+  ctx.stroke();
+}
+function ell(ctx, cx, cy, rx, ry, fill) { ctx.fillStyle = fill; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); }
+function turtle(ctx, x, y, heading, size) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(heading * Math.PI / 180); ctx.scale(size / 240, size / 240);
+  const leg = "#166534";
+  for (const [dx, dy] of [[-52, -38], [52, -38], [-50, 48], [50, 48]]) ell(ctx, dx, dy, 20, 16, leg);
+  ctx.fillStyle = leg; ctx.beginPath(); ctx.moveTo(-10, 70); ctx.lineTo(10, 70); ctx.lineTo(0, 98); ctx.fill();
+  ell(ctx, 0, -85, 24, 27, leg); ell(ctx, -10, -95, 4, 5, "#fff"); ell(ctx, 10, -95, 4, 5, "#fff");
+  ell(ctx, 0, 2, 58, 74, "#15803d"); ell(ctx, 0, 2, 50, 66, "#22c55e");
+  ctx.fillStyle = "#15803d"; ctx.beginPath(); ctx.moveTo(0, -36); ctx.lineTo(26, -10); ctx.lineTo(18, 26); ctx.lineTo(-18, 26); ctx.lineTo(-26, -10); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function codeLines(src) {
+  const lines = src.replace(/^\n+|\n+$/g, "").split("\n").map(l => l.replace(/\s+$/, "").replace(/\t/g, "  "));
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  return lines;
+}
+function codeBoxHeight(src, maxFont, title, maxH) {
+  const n = Math.max(1, codeLines(src).length);
+  let h = (n * maxFont * 1.35 + (title ? maxFont * 0.95 : 0)) / 0.84 + 4;
+  if (maxH) h = Math.min(h, maxH);
+  return Math.max(h, maxFont * 2.6);
+}
+function codeBox(ctx, src, box, hl, maxFont, title) {
+  const [bx, by, bw, bh] = box;
+  ctx.fillStyle = C.codeBg; rr(ctx, bx, by, bw, bh, 24); ctx.fill();
+  const lead = src.length - src.replace(/^\n+/, "").length;
+  const lines = codeLines(src);
+  const pad = Math.max(12, Math.min(bw, bh) * 0.08);
+  let top = by + pad;
+  ctx.textBaseline = "top";
+  if (title) { ctx.font = F(maxFont * 0.62, true); ctx.fillStyle = "#94a3b8"; ctx.fillText(title, bx + pad, top); top += maxFont * 0.95; }
+  const availH = by + bh - pad - top, availW = bw - 2 * pad, n = Math.max(1, lines.length);
+  let size = maxFont;
+  const longest = lines.reduce((a, b) => b.length > a.length ? b : a, "");
+  while (size > 12) { ctx.font = F(size, false, true); if (size * 1.35 * n <= availH && ctx.measureText(longest).width <= availW) break; size--; }
+  const lh = size * 1.35, visible = Math.floor(availH / lh);
+  let first = 0;
+  if (n > visible && hl != null) first = Math.max(0, Math.min(n - visible, hl - lead - Math.floor(visible / 2)));
+  let y = top;
+  for (let k = first; k < Math.min(n, first + visible); k++) {
+    const isHl = hl != null && k + lead === hl;
+    if (isHl) { ctx.fillStyle = "#334155"; rr(ctx, bx + pad * 0.5, y - lh * 0.1, bw - pad, lh * 1.05, 8); ctx.fill(); }
+    ctx.font = F(size, isHl, true); ctx.fillStyle = isHl ? C.codeHl : C.codeFg; ctx.fillText(lines[k], bx + pad, y + size * 0.1);
+    y += lh;
+  }
+}
+function fitFont(ctx, s, maxW, size, bold) { while (size > 10) { ctx.font = F(size, bold); if (ctx.measureText(s).width <= maxW) break; size--; } return ctx.font; }
+function centerText(ctx, s, y, size, color, bold, W) {
+  ctx.textBaseline = "top"; fitFont(ctx, s, W - 60, size, bold); ctx.fillStyle = color;
+  ctx.fillText(s, (W - ctx.measureText(s).width) / 2, y);
+}
+
+// ================================================================ 1. rasm
+function drawImage(ctx, src, events) {
+  const W = 1080, H = 1350;
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  ctx.textBaseline = "top"; ctx.fillStyle = C.ink; ctx.font = F(58, true); ctx.fillText("Toshbaqa nima chizdi?", 60, 48);
+  ctx.fillStyle = C.acc; ctx.font = F(30); ctx.fillText("Logo dasturlash", 60, 122);
+  const ch = codeBoxHeight(src, 40, true, 440);
+  const box = [60, 180, 960, 1265 - ch - 25 - 180];
+  ctx.fillStyle = C.paper; rr(ctx, ...box, 28); ctx.fill(); ctx.strokeStyle = C.grid; ctx.lineWidth = 2; ctx.stroke();
+  const inner = [box[0] + 20, box[1] + 20, box[2] - 40, box[3] - 40];
+  grid(ctx, inner, 40, "#eef2f6");
+  const ev = visibleEvents(events), fit = makeFit(bbox(ev, true, true), inner, 0.09), bs = Math.min(inner[2], inner[3]);
+  drawEvents(ctx, ev, fit, bs);
+  const st = finalState(events);
+  if (st.show) { const [px, py] = fit(st.x, st.y); turtle(ctx, px, py, st.h, bs * 0.075); }
+  codeBox(ctx, src, [60, 1265 - ch, 960, ch], null, 40, "KOD");
+  centerText(ctx, CREDIT, 1292, 24, C.muted, false, W);
+}
+
+// ================================================================ 2. video
+const VW = 1080, VH = 1920, CAN = [60, 250, 960, 960], CODEB = [60, 1250, 960, 470];
+function makeAnim(src, events) {
+  const cw = CAN[2], fit = makeFit(bbox(events, true, true), [0, 0, cw, cw], 0.1);
+  const items = events.map(e => {
+    let w = 0;
+    if (e[0] === "line" || e[0] === "move") { const a = fit(e[1], e[2]), b = fit(e[3], e[4]); w = Math.hypot(a[0] - b[0], a[1] - b[1]) * (e[0] === "move" ? 0.6 : 1); }
+    else if (e[0] === "turn") w = Math.abs(e[2] - e[1]) / 360 * cw * 0.35;
+    else if (e[0] === "clear") w = cw * 0.3;
+    return [w, e];
+  });
+  const total = items.reduce((a, b) => a + b[0], 0) || 1;
+  const drawSec = Math.max(4, Math.min(16, total / (cw * 0.5)));
+  const layer = document.createElement("canvas"); layer.width = layer.height = cw;
+  const lctx = layer.getContext("2d");
+  const A = {src, fit, items, total, drawSec, intro: 0.8, outro: 3, layer, lctx, cw};
+  A.duration = A.intro + A.drawSec + A.outro;
+  A.reset = () => {
+    lctx.fillStyle = C.paper; lctx.fillRect(0, 0, cw, cw); grid(lctx, [0, 0, cw, cw], 48, "#eef2f6", 1);
+    const [sx, sy] = fit(0, 0); dot(lctx, sx, sy, cw * 0.012, C.acc2);
+    A.idx = 0; A.cum = 0; A.st = {x: 0, y: 0, h: 0, show: true, line: null};
+  };
+  A.commit = e => {
+    const st = A.st;
+    if (e[0] === "line") { seg(lctx, fit(e[1], e[2]), fit(e[3], e[4]), rgb(e[5]), lineWidth(cw, e[6])); st.x = e[3]; st.y = e[4]; }
+    else if (e[0] === "move") { st.x = e[3]; st.y = e[4]; }
+    else if (e[0] === "turn") st.h = e[2];
+    else if (e[0] === "clear") { lctx.fillStyle = C.paper; lctx.fillRect(0, 0, cw, cw); grid(lctx, [0, 0, cw, cw], 48, "#eef2f6", 1); st.x = st.y = st.h = 0; }
+    else if (e[0] === "show") st.show = e[1];
+    st.line = e[e.length - 1];
+  };
+  A.reset();
+  return A;
+}
+function drawVideoFrame(ctx, A, t) {
+  // t: soniya, faqat oldinga yuradi
+  let partial = null, progress = null, banner = null;
+  if (t < A.intro) progress = 0;
+  else if (t < A.intro + A.drawSec) {
+    const target = A.total * (t - A.intro) / A.drawSec;
+    while (A.idx < A.items.length && A.cum + A.items[A.idx][0] <= target + 1e-9) { A.cum += A.items[A.idx][0]; A.commit(A.items[A.idx][1]); A.idx++; }
+    if (A.idx < A.items.length && A.items[A.idx][0] > 0) partial = [A.items[A.idx][1], (target - A.cum) / A.items[A.idx][0]];
+    progress = (t - A.intro) / A.drawSec;
+  } else {
+    while (A.idx < A.items.length) { A.commit(A.items[A.idx][1]); A.idx++; }
+    A.st.line = null; banner = "Endi o‘zing katakli daftarga chizib ko‘r!";
+  }
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, VW, VH);
+  ctx.textBaseline = "top"; ctx.fillStyle = C.ink; ctx.font = F(64, true); ctx.fillText("Toshbaqa chizmoqda...", 60, 70);
+  ctx.fillStyle = C.acc; ctx.font = F(34); ctx.fillText("Logo dasturlash", 60, 160);
+  ctx.save(); rr(ctx, ...CAN, 28); ctx.clip(); ctx.drawImage(A.layer, CAN[0], CAN[1]);
+  let {x: tx, y: ty, h: th} = A.st;
+  if (partial) {
+    const [e, fr] = partial;
+    if (e[0] === "line" || e[0] === "move") {
+      const nx = e[1] + (e[3] - e[1]) * fr, ny = e[2] + (e[4] - e[2]) * fr;
+      if (e[0] === "line") { ctx.save(); ctx.translate(CAN[0], CAN[1]); seg(ctx, A.fit(e[1], e[2]), A.fit(nx, ny), rgb(e[5]), lineWidth(A.cw, e[6])); ctx.restore(); }
+      tx = nx; ty = ny;
+    } else if (e[0] === "turn") th = e[1] + (e[2] - e[1]) * fr;
+  }
+  if (A.st.show) { const [px, py] = A.fit(tx, ty); turtle(ctx, CAN[0] + px, CAN[1] + py, th, CAN[2] * 0.075); }
+  ctx.restore();
+  ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3; rr(ctx, ...CAN, 28); ctx.stroke();
+  codeBox(ctx, A.src, CODEB, partial ? partial[0][partial[0].length - 1] : A.st.line, 46, "KOD");
+  if (progress != null) {
+    ctx.fillStyle = "#e2e8f0"; rr(ctx, 60, 1760, 960, 14, 7); ctx.fill();
+    ctx.fillStyle = C.acc; rr(ctx, 60, 1760, Math.max(14, 960 * progress), 14, 7); ctx.fill();
+  }
+  if (banner) centerText(ctx, banner, 1750, 40, C.acc2, true, VW);
+  centerText(ctx, CREDIT, 1850, 26, C.muted, false, VW);
+}
+
+// ================================================================ 3. test
+const LETTERS = "ABCD", NICE_ANGLES = [30, 36, 40, 45, 60, 72, 90, 108, 120, 135, 144, 150, 160];
+function sites(body, procs) {
+  const out = [];
+  const walk = sts => { for (const st of sts) {
+    if (st.t === "repeat") { if (st.count.t === "num") out.push(["count", st]); walk(st.body); }
+    else if (st.t === "if") { walk(st.yes); if (st.no) walk(st.no); }
+    else if (st.t === "cmd") {
+      if (st.name === "rt" || st.name === "lt") { out.push(["dir", st]); if (st.args[0].t === "num") out.push(["angle", st]); }
+      else if ((st.name === "fd" || st.name === "bk") && st.args[0].t === "num") out.push(["length", st]);
+    } else if (st.t === "call") st.args.forEach((a, k) => { if (a.t === "num") out.push(["arg", st, k]); });
+  } };
+  walk(body); Object.keys(procs).sort().forEach(n => walk(procs[n].body));
+  return out;
+}
+function alternatives(s) {
+  const [k, st] = s;
+  if (k === "count") { const n = Math.round(st.count.v); return [...new Set([n - 1, n + 1, n + 2, n - 2, n * 2])].filter(v => v >= 1 && v <= 400 && v !== n).map(v => ["count", v]); }
+  if (k === "dir") return [["dir", null]];
+  if (k === "angle") { const a = st.args[0].v; return [...new Set([...NICE_ANGLES, a + 30, a - 30, a + 15, a - 15, 180 - a])].sort((p, q) => p - q).filter(v => v >= 5 && v <= 355 && Math.abs(v - a) > 1e-6).map(v => ["angle", v]); }
+  if (k === "length") { const v = st.args[0].v; return [0.5, 1.5, 2].map(m => ["length", v * m]); }
+  if (k === "arg") { const v = st.args[s[2]].v; return [...new Set([v * 0.5, v * 1.5, v + 1, v - 1, v * 2])].sort((p, q) => p - q).filter(z => z !== v && z > 0).map(z => ["arg", z]); }
+  return [];
+}
+function applyMut(s, alt) {
+  const [k, v] = alt, st = s[1];
+  if (k === "count") st.count = {t:"num", v};
+  else if (k === "dir") st.name = st.name === "rt" ? "lt" : "rt";
+  else if (k === "angle" || k === "length") st.args[0] = {t:"num", v};
+  else if (k === "arg") st.args[s[2]] = {t:"num", v};
+}
+const SIG = 72, sigCanvas = document.createElement("canvas"); sigCanvas.width = sigCanvas.height = SIG;
+function signature(events) {
+  const bb = bbox(events, false); if (!bb) return null;
+  const c = sigCanvas.getContext("2d", {willReadFrequently: true}); c.clearRect(0, 0, SIG, SIG);
+  const fit = makeFit(bb, [0, 0, SIG, SIG], 0.08);
+  for (const e of events) if (e[0] === "line") seg(c, fit(e[1], e[2]), fit(e[3], e[4]), "#000", 6);
+  const d = c.getImageData(0, 0, SIG, SIG).data, bits = new Uint8Array(SIG * SIG);
+  for (let k = 0; k < bits.length; k++) bits[k] = d[k * 4 + 3] > 40 ? 1 : 0;
+  return bits;
+}
+function distance(a, b) { if (!a || !b) return 1; let i = 0, u = 0; for (let k = 0; k < a.length; k++) { i += a[k] & b[k]; u += a[k] | b[k]; } return u ? 1 - i / u : 1; }
+const GENERIC = ["repeat 3 [fd 100 rt 120]", "repeat 4 [fd 100 rt 90]", "repeat 5 [fd 80 rt 72]", "repeat 5 [fd 120 rt 144]", "repeat 6 [fd 70 rt 60]", "repeat 36 [fd 10 rt 10]", "repeat 4 [fd 30 rt 90 fd 30 lt 90]", "repeat 2 [fd 60 rt 90 fd 120 rt 90]"];
+function shuffle(a, r) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function pickDistractors(body, procs, correct, seed) {
+  const r = mulberry32(seed), cs = signature(correct), S = sites(body, procs);
+  let cands = [];
+  S.forEach((s, si) => alternatives(s).forEach(alt => cands.push([[si, alt]])));
+  shuffle(cands, r);
+  const singles = cands.slice();
+  for (let k = 0; k < Math.min(40, singles.length); k++) {
+    if (singles.length < 2) break;
+    const i1 = Math.floor(r() * singles.length); let i2 = Math.floor(r() * (singles.length - 1)); if (i2 >= i1) i2++;
+    if (singles[i1][0][0] !== singles[i2][0][0]) cands.push(singles[i1].concat(singles[i2]));
+  }
+  const pool = [];
+  for (const muts of cands.slice(0, 220)) {
+    const copy = structuredClone({body, procs}), s2 = sites(copy.body, copy.procs);
+    for (const [si, alt] of muts) applyMut(s2[si], alt);
+    let ev; try { ev = visibleEvents(runAst(copy.body, copy.procs, 60000)); } catch (e) { continue; }
+    const sg = signature(ev); if (!sg) continue;
+    const dc = distance(sg, cs); if (dc < 0.35) continue;
+    pool.push({dc, kinds: [...new Set(muts.map(m => m[1][0]))].sort().join(","), sg, ev});
+  }
+  shuffle(pool, r); pool.sort((p, q) => Math.abs(p.dc - 0.6) - Math.abs(q.dc - 0.6));
+  const chosen = [], seen = [cs], used = new Set();
+  for (const strict of [true, false]) for (const p of pool) {
+    if (chosen.length === 3) break;
+    if (chosen.includes(p.ev) || (strict && used.has(p.kinds))) continue;
+    if (seen.every(s => distance(p.sg, s) >= 0.3)) { chosen.push(p.ev); seen.push(p.sg); used.add(p.kinds); }
+  }
+  for (const g of shuffle(GENERIC.slice(), r)) {
+    if (chosen.length === 3) break;
+    const pr = parse(g), ev = visibleEvents(runAst(pr.body, pr.procs)), sg = signature(ev);
+    if (seen.every(s => distance(sg, s) >= 0.3)) { chosen.push(ev); seen.push(sg); }
+  }
+  return chosen;
+}
+function drawTest(ctx, src, options, correctIdx, reveal) {
+  const W = 1080, H = 1350;
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = C.dark; ctx.fillRect(0, 0, W, 150);
+  ctx.textBaseline = "top"; ctx.fillStyle = C.codeHl; ctx.font = F(34, true); ctx.fillText("LOGO TEST", 60, 30);
+  ctx.fillStyle = "#fff"; fitFont(ctx, "Bu kod qanday shakl chizadi?", W - 120, 50, true); ctx.fillText("Bu kod qanday shakl chizadi?", 60, 80);
+  const ch = codeBoxHeight(src, 40, false, 400);
+  codeBox(ctx, src, [60, 180, 960, ch], null, 40, null);
+  const gap = 20, x0 = 60, y0 = 180 + ch + 26, cw = 470, chh = (1205 - y0 - gap) / 2;
+  options.forEach((ev, k) => {
+    const cx = x0 + (k % 2) * (cw + gap), cy = y0 + Math.floor(k / 2) * (chh + gap);
+    const good = reveal && k === correctIdx, bad = reveal && k !== correctIdx;
+    ctx.fillStyle = C.paper; rr(ctx, cx, cy, cw, chh, 24); ctx.fill();
+    ctx.strokeStyle = good ? C.green : C.grid; ctx.lineWidth = good ? 8 : 2; ctx.stroke();
+    const inner = [cx + 70, cy + 20, cw - 90, chh - 40];
+    drawEvents(ctx, ev, makeFit(bbox(ev, false), inner, 0.06), Math.min(inner[2], inner[3]), {startDot: false, color: bad ? "#94a3b8" : C.ink});
+    const R = 30, bx = cx + 22 + R, by = cy + 22 + R;
+    dot(ctx, bx, by, R, good ? C.green : bad ? "#cbd5e1" : C.acc);
+    ctx.fillStyle = "#fff"; ctx.font = F(34, true); ctx.textBaseline = "middle"; ctx.fillText(LETTERS[k], bx - ctx.measureText(LETTERS[k]).width / 2, by + 2);
+  });
+  if (reveal) centerText(ctx, `To‘g‘ri javob: ${LETTERS[correctIdx]}`, 1225, 44, C.green, true, W);
+  else centerText(ctx, "Javobingizni izohda yozing: A, B, C yoki D", 1232, 36, C.ink, false, W);
+  centerText(ctx, CREDIT, 1295, 24, C.muted, false, W);
+}
+
+// ================================================================ 4. varaq (A4, 200 dpi)
+const DPI = 200, MM = DPI / 25.4, PT = DPI / 72, PW = 210 * MM, PH = 297 * MM, CELL = 5 * MM, M = 14 * MM;
+const NICE = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000];
+function wrapText(ctx, text, maxW) {
+  const out = []; let cur = "";
+  for (const w of text.split(/\s+/)) { const tt = (cur + " " + w).trim(); if (ctx.measureText(tt).width <= maxW) cur = tt; else { if (cur) out.push(cur); cur = w; } }
+  if (cur) out.push(cur); return out;
+}
+function drawSheet(ctx, src, events, teacher, spcIn) {
+  const ev = visibleEvents(events), [x0, y0, x1, y1] = bbox(ev), w = Math.max(x1 - x0, 1e-6), h = Math.max(y1 - y0, 1e-6);
+  const lines = codeLines(src), hasPu = ev.some(e => e[0] === "move");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, PW, PH);
+  ctx.textBaseline = "alphabetic"; ctx.fillStyle = C.ink;
+  ctx.font = F(17 * PT, true); ctx.fillText(teacher ? "O‘qituvchi uchun: to‘g‘ri chizma" : "Logo: kodni katakli qog‘ozga chiz", M, M + 6 * MM);
+  let y = M + 14 * MM;
+  ctx.font = F(11 * PT);
+  if (!teacher) { ctx.fillText("Ism-familiya: ______________________________   Sinf: ________   Sana: ____________", M, y); y += 9 * MM; }
+  let size = 12;
+  while (size > 7) { ctx.font = F(size * PT, false, true); const lw = Math.max(0, ...lines.map(l => ctx.measureText(l).width)); if (lw <= PW - 2 * M - 10 * MM && size * PT * 1.35 * lines.length <= 62 * MM) break; size -= 0.5; }
+  const lead = size * PT * 1.35, boxH = lead * lines.length + 9 * MM;
+  ctx.fillStyle = "#f1f5f9"; rr(ctx, M, y, PW - 2 * M, boxH, 3 * MM); ctx.fill(); ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 0.4 * MM; ctx.stroke();
+  ctx.fillStyle = C.muted; ctx.font = F(8 * PT, true); ctx.fillText("KOD", M + 4 * MM, y + 4.5 * MM);
+  ctx.fillStyle = C.ink; ctx.font = F(size * PT, false, true);
+  let ty = y + 4.5 * MM + lead; for (const l of lines) { ctx.fillText(l, M + 5 * MM, ty); ty += lead; }
+  y += boxH + 6 * MM;
+  ctx.font = F(10.5 * PT);
+  const instr = spc => {
+    const parts = [`Toshbaqa qizil nuqtada turibdi va strelka tomonga (yuqoriga) qaragan. 1 katak = ${spc} qadam. Kodni qadam-baqadam bajarib, shaklni qalam bilan chizing.`];
+    if (hasOddAngles(ev)) parts.push("Burilish burchaklarini transportir bilan o‘lchang.");
+    if (hasPu) parts.push("pu (qalamni ko‘tar) dan keyin chiziq chizilmaydi, toshbaqa faqat yuradi; pd dan keyin yana chizadi.");
+    return parts.flatMap(p => wrapText(ctx, p, PW - 2 * M));
+  };
+  const textLines = teacher ? ["1 katak = 10000 qadam. Qizil nuqta - boshlanish joyi."] : instr(10000);
+  const gtop = y + textLines.length * 5 * MM + 1 * MM, bottom = PH - M - 8 * MM;
+  const cols = Math.floor((PW - 2 * M) / CELL), rows = Math.floor((bottom - gtop) / CELL);
+  const gx = M + (PW - 2 * M - cols * CELL) / 2;
+  let spc = spcIn || NICE.find(s => w / s <= cols - 2 && h / s <= rows - 2) || NICE[NICE.length - 1];
+  ctx.fillStyle = C.ink; ctx.font = F(10.5 * PT);
+  const real = teacher ? [`1 katak = ${spc} qadam. Qizil nuqta - boshlanish joyi.`] : instr(spc);
+  real.forEach((l, k) => ctx.fillText(l, M, y + 3.5 * MM + k * 5 * MM));
+  ctx.strokeStyle = "#aac4de"; ctx.lineWidth = 0.12 * MM; ctx.beginPath();
+  for (let k = 0; k <= cols; k++) { ctx.moveTo(gx + k * CELL, gtop); ctx.lineTo(gx + k * CELL, gtop + rows * CELL); }
+  for (let k = 0; k <= rows; k++) { ctx.moveTo(gx, gtop + k * CELL); ctx.lineTo(gx + cols * CELL, gtop + k * CELL); }
+  ctx.stroke();
+  const col0 = Math.round((cols - w / spc) / 2 - x0 / spc), row0 = Math.round((rows - h / spc) / 2 + y1 / spc);
+  const P = (x, yy) => [gx + (col0 + x / spc) * CELL, gtop + (row0 - yy / spc) * CELL];
+  if (teacher) {
+    for (const e of ev) {
+      if (e[0] === "line") seg(ctx, P(e[1], e[2]), P(e[3], e[4]), e[5].join() === "255,255,255" ? C.ink : rgb(e[5]), 0.6 * MM * e[6]);
+      else if (e[0] === "move") { ctx.setLineDash([0.8 * MM, 0.8 * MM]); seg(ctx, P(e[1], e[2]), P(e[3], e[4]), "#999", 0.25 * MM); ctx.setLineDash([]); }
+    }
+  }
+  const [sx, sy] = P(0, 0);
+  seg(ctx, [sx, sy], [sx, sy - 1.6 * CELL], "#dc2626", 0.5 * MM);
+  ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.moveTo(sx, sy - 2.2 * CELL); ctx.lineTo(sx - 0.45 * CELL, sy - 1.4 * CELL); ctx.lineTo(sx + 0.45 * CELL, sy - 1.4 * CELL); ctx.fill();
+  dot(ctx, sx, sy, 0.38 * CELL, "#dc2626");
+  ctx.fillStyle = C.muted; ctx.font = F(8 * PT); ctx.textBaseline = "alphabetic";
+  ctx.fillText(CREDIT, (PW - ctx.measureText(CREDIT).width) / 2, PH - M + 2 * MM);
+  return spc;
+}
+async function makePdf(canvases) {
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const push = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const jpgs = [];
+  for (const c of canvases) { const b = await new Promise(r => c.toBlob(r, "image/jpeg", 0.9)); jpgs.push({bytes: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height}); }
+  push("%PDF-1.4\n%âã\n");
+  const n = jpgs.length, obj = (id, f) => { offs[id] = len; push(`${id} 0 obj\n`); f(); push("\nendobj\n"); };
+  obj(1, () => push("<</Type/Catalog/Pages 2 0 R>>"));
+  obj(2, () => push(`<</Type/Pages/Kids[${jpgs.map((_, k) => `${3 + 3 * k} 0 R`).join(" ")}]/Count ${n}>>`));
+  jpgs.forEach((j, k) => {
+    const p = 3 + 3 * k, content = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+    obj(p, () => push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 ${p + 2} 0 R>>>>/Contents ${p + 1} 0 R>>`));
+    obj(p + 1, () => push(`<</Length ${content.length}>>stream\n${content}\nendstream`));
+    obj(p + 2, () => { push(`<</Type/XObject/Subtype/Image/Width ${j.w}/Height ${j.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.bytes.length}>>stream\n`); push(j.bytes); push("\nendstream"); });
+  });
+  const xref = len, N = 3 + 3 * n;
+  push(`xref\n0 ${N}\n0000000000 65535 f \n` + offs.slice(1, N).map(o => String(o).padStart(10, "0") + " 00000 n \n").join(""));
+  push(`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, {type: "application/pdf"});
+}
+
+// ================================================================ sahifa
+const $ = id => document.getElementById(id);
+const SAMPLES = [
+  ["kvadrat", "Kvadrat", "repeat 4 [fd 100 rt 90]"],
+  ["yulduz", "Yulduz", "; besh qirrali yulduz\nsetpencolor red\nrepeat 5 [fd 150 rt 144]"],
+  ["gul", "Gul", "repeat 12 [\n  repeat 4 [fd 80 rt 90]\n  rt 30\n]"],
+  ["uycha", "Uycha", "; protsedura: uycha\nto uycha :a\n  repeat 4 [fd :a rt 90]\n  fd :a rt 30\n  repeat 3 [fd :a rt 120]\nend\n\nuycha 80"],
+  ["kopburchak", "Ko‘pburchak", "to kopburchak :n :a\n  repeat :n [fd :a rt 360 / :n]\nend\n\nkopburchak 3 60\npu rt 90 fd 100 lt 90 pd\nkopburchak 6 40"],
+  ["spiral", "Spiral", "; rekursiya\nto spiral :s\n  if :s > 200 [stop]\n  fd :s rt 91\n  spiral :s + 5\nend\nspiral 5"],
+];
+$("samples").innerHTML = SAMPLES.map((s, k) => `<button data-k="${k}">${s[1]}</button>`).join("");
+
+let S = null, anim = null, playing = false, dl = null, vidBlob = null, vidExt = "webm";
+try { if (window.claude && claude.use) claude.use("downloads").then(d => { dl = d; }).catch(() => {}); } catch (e) {}
+
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); }
+const fname = ext => ($("name").value.trim().replace(/[\\/:*?"<>|]+/g, "") || "logo") + ext;
+async function saveBlob(name, blob) {
+  if (dl) {
+    try { await dl.save({filename: name, data: blob}); toast("Saqlandi: " + name); return; }
+    catch (e) { if (e && e.code === "declined") return; if (e && e.code === "rate_limited") { toast("Biroz kutib, qayta bosing"); return; } }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast("Yuklab olinmoqda: " + name);
+}
+const canvasBlob = c => new Promise(r => c.toBlob(r, "image/png"));
+
+function build() {
+  const err = $("err"); err.style.display = "none";
+  const src = $("code").value.replace(/\r\n?/g, "\n");
+  let parsed, events;
+  try {
+    parsed = parse(src); events = runAst(parsed.body, parsed.procs);
+    if (!visibleEvents(events).some(e => e[0] === "line")) throw new LogoError("kod hech narsa chizmadi (balki pu dan keyin pd yozilmagandir)");
+  } catch (e) {
+    err.textContent = "Xato: " + (e.message || e) + ". Kodni tuzatib, qayta bosing."; err.style.display = "block"; return false;
+  }
+  stopPlay();
+  drawImage($("cImg").getContext("2d"), src, events);
+  const seed = hashStr(src.trim()), correct = visibleEvents(events);
+  const opts = pickDistractors(parsed.body, parsed.procs, correct, seed);
+  const ci = Math.floor(mulberry32(seed + 7)() * 4); opts.splice(ci, 0, correct);
+  S = {src, events, opts, ci, reveal: false};
+  drawTest($("cTest").getContext("2d"), src, opts, ci, false);
+  $("ans").textContent = LETTERS[ci]; $("showA").textContent = "Javobni ko‘rsatish";
+  const spc = drawSheet($("cP1").getContext("2d"), src, events, false);
+  drawSheet($("cP2").getContext("2d"), src, events, true, spc);
+  anim = makeAnim(src, events); drawVideoFrame($("cVid").getContext("2d"), anim, 0);
+  $("vidOut").hidden = true; vidBlob = null;
+  $("caption").textContent =
+    "1) Test posti uchun (test rasmi bilan):\nLogo test! Bu kod qanday shakl chizadi? Javobingizni izohda yozing: A, B, C yoki D.\n\n" +
+    `2) Javob posti uchun (video yoki javobli test bilan):\nTo‘g‘ri javob: ${LETTERS[ci]}. Toshbaqa shaklni qanday chizganini videoda ko‘ring!\n\n` +
+    "3) Uyga vazifa (PDF varaq bilan):\nVaraqni chop eting va kodni katakli qog‘ozga chizing. Rasmini izohda yuboring!\n\n" + `Muallif: ${CREDIT}`;
+  return true;
+}
+function stopPlay() { playing = false; }
+function animate(onFrame, onEnd) {
+  anim.reset(); playing = true; const ctx = $("cVid").getContext("2d"), t0 = performance.now();
+  const step = now => {
+    if (!playing) return;
+    const t = (now - t0) / 1000;
+    drawVideoFrame(ctx, anim, Math.min(t, anim.duration)); onFrame && onFrame(t / anim.duration);
+    if (t >= anim.duration) { playing = false; onEnd && onEnd(); return; }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+$("samples").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const s = SAMPLES[+b.dataset.k]; $("code").value = s[2]; $("name").value = s[0]; build(); });
+$("run").addEventListener("click", () => { if (build()) toast("Tayyor! Natijalarni ko‘ring"); });
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  for (const x of $("tabs").children) x.setAttribute("aria-selected", x === b);
+  for (const v of document.querySelectorAll(".view")) v.classList.toggle("on", v.id === "v-" + b.dataset.v);
+});
+$("dlImg").addEventListener("click", async () => S && saveBlob(fname("_rasm.png"), await canvasBlob($("cImg"))));
+$("dlTest").addEventListener("click", async () => { if (!S) return; drawTest($("cTest").getContext("2d"), S.src, S.opts, S.ci, false); S.reveal = false; $("showA").textContent = "Javobni ko‘rsatish"; saveBlob(fname("_test.png"), await canvasBlob($("cTest"))); });
+$("dlTestA").addEventListener("click", async () => {
+  if (!S) return; const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+  drawTest(c.getContext("2d"), S.src, S.opts, S.ci, true); saveBlob(fname("_test_javob.png"), await canvasBlob(c));
+});
+$("showA").addEventListener("click", () => {
+  if (!S) return; S.reveal = !S.reveal; drawTest($("cTest").getContext("2d"), S.src, S.opts, S.ci, S.reveal);
+  $("showA").textContent = S.reveal ? "Javobni yashirish" : "Javobni ko‘rsatish";
+});
+$("dlPdf").addEventListener("click", async () => S && saveBlob(fname("_varaq.pdf"), await makePdf([$("cP1"), $("cP2")])));
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("caption").textContent); toast("Nusxa olindi"); } catch (e) { toast("Nusxa olib bo‘lmadi, matnni belgilab oling"); } });
+$("play").addEventListener("click", () => { if (S && !$("rec").disabled) animate(); });
+$("rec").addEventListener("click", () => {
+  if (!S) return;
+  const cv = $("cVid");
+  if (!cv.captureStream || !window.MediaRecorder) { toast("Bu brauzer video yozishni qo‘llamaydi. Chrome orqali oching."); return; }
+  const types = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+  const mime = types.find(t => MediaRecorder.isTypeSupported(t)) || "";
+  vidExt = mime.startsWith("video/mp4") ? "mp4" : "webm";
+  let rec; try { rec = new MediaRecorder(cv.captureStream(30), mime ? {mimeType: mime, videoBitsPerSecond: 6e6} : {}); }
+  catch (e) { toast("Video yozishni boshlab bo‘lmadi"); return; }
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  rec.onstop = () => {
+    vidBlob = new Blob(chunks, {type: mime || "video/webm"});
+    $("vidEl").src = URL.createObjectURL(vidBlob); $("vidOut").hidden = false;
+    $("rec").disabled = false; $("play").disabled = false; $("recProg").hidden = true; toast("Video tayyor");
+  };
+  $("rec").disabled = true; $("play").disabled = true; $("recProg").hidden = false; $("recProg").value = 0;
+  rec.start(500);
+  animate(p => $("recProg").value = p, () => setTimeout(() => rec.stop(), 300));
+});
+$("dlVid").addEventListener("click", () => vidBlob && saveBlob(fname("_video." + vidExt), vidBlob));
+build();
+}
+</script>
+<script>
+// Oflayn ishlash: sahifa internetdan (http/https) ochilganda o'rnatiladi.
+// Kompyuterdan to'g'ridan-to'g'ri (file://) ochilganda kerak emas, chunki fayllar allaqachon kompyuterda.
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var l = document.createElement("link"); l.rel = "manifest"; l.href = "manifest.webmanifest";
+  document.head.appendChild(l);
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
